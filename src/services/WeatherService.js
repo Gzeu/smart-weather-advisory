@@ -7,12 +7,10 @@ class WeatherService {
     this.baseUrl = 'https://api.openweathermap.org/data/2.5';
     this.cache = new NodeCache({ stdTTL: parseInt(process.env.CACHE_TTL) || 300 });
 
-    if (!this.apiKey) {
-      throw new Error('OpenWeatherMap API key is required');
-    }
   }
 
   async getCurrentWeather(city) {
+    if (!this.apiKey) throw new Error('OpenWeatherMap API key is required');
     const cacheKey = `weather_${city.toLowerCase()}`;
     const cached = this.cache.get(cacheKey);
 
@@ -59,6 +57,7 @@ class WeatherService {
   }
 
   async getForecast(city, days = 5) {
+    if (!this.apiKey) throw new Error('OpenWeatherMap API key is required');
     const cacheKey = `forecast_${city.toLowerCase()}_${days}`;
     const cached = this.cache.get(cacheKey);
 
