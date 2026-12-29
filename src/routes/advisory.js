@@ -10,12 +10,12 @@ router.get('/:city', validateCity, async (req, res, next) => {
   try {
     const { city } = req.params;
     const { activity, preferences } = req.query;
-    
+
     const advisory = await advisoryService.getWeatherAdvisory(city, {
       activity,
       preferences
     });
-    
+
     res.json({
       success: true,
       data: advisory,
@@ -31,13 +31,13 @@ router.post('/:city/recommendations', validateCity, async (req, res, next) => {
   try {
     const { city } = req.params;
     const { userProfile, plannedActivities } = req.body;
-    
+
     const recommendations = await advisoryService.getPersonalizedRecommendations(
-      city, 
-      userProfile, 
+      city,
+      userProfile,
       plannedActivities
     );
-    
+
     res.json({
       success: true,
       data: recommendations,
