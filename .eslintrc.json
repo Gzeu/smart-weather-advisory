@@ -25,7 +25,8 @@
       2,
       {
         "ignoredNodes": [
-          "TemplateLiteral"
+          "TemplateLiteral",
+          "TemplateLiteral > *"
         ]
       }
     ],
