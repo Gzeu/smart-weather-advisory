@@ -8,7 +8,7 @@ process.env.GROQ_API_KEY = 'test_key';
 describe('Weather API Endpoints', () => {
   describe('GET /health', () => {
     it('should return health status', async () => {
-      const _response = await request(app)
+      const response = await request(app)
         .get('/health')
         .expect(200);
 
@@ -32,7 +32,7 @@ describe('Weather API Endpoints', () => {
 
   describe('GET /api/weather/:city', () => {
     it('should validate city parameter', async () => {
-      const response = await request(app)
+      const _response = await request(app)
         .get('/api/weather/')
         .expect(404);
     });
