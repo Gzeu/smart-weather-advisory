@@ -17,8 +17,8 @@ const PORT = process.env.PORT || 3000;
 app.use(helmet());
 app.use(compression());
 app.use(cors({
-  origin: process.env.NODE_ENV === 'production' ? 
-    ['https://yourdomain.com'] : 
+  origin: process.env.NODE_ENV === 'production' ?
+    ['https://yourdomain.com'] :
     ['http://localhost:3000', 'http://127.0.0.1:3000']
 }));
 
@@ -31,8 +31,8 @@ app.use(express.urlencoded({ extended: true }));
 
 // Health check endpoint
 app.get('/health', (req, res) => {
-  res.json({ 
-    status: 'OK', 
+  res.json({
+    status: 'OK',
     timestamp: new Date().toISOString(),
     uptime: process.uptime()
   });
@@ -69,7 +69,7 @@ app.use('*', (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`\n🌤️  Smart Weather Advisory API`);
+  console.log('\n🌤️  Smart Weather Advisory API');
   console.log(`📍 Server running on port ${PORT}`);
   console.log(`🔗 Health check: http://localhost:${PORT}/health`);
   console.log(`📚 API docs: http://localhost:${PORT}`);

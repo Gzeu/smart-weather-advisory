@@ -1,4 +1,4 @@
-const errorHandler = (err, req, res, next) => {
+const errorHandler = (err, req, res, _next) => {
   console.error('Error:', {
     message: err.message,
     stack: err.stack,
@@ -8,7 +8,7 @@ const errorHandler = (err, req, res, next) => {
   });
 
   // API key errors
-  if (err.message.includes('API key')) {
+  if (err.message.includes('API key') || err.message.includes('status code 401')) {
     return res.status(401).json({
       success: false,
       error: 'API Configuration Error',

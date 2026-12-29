@@ -54,14 +54,14 @@ export const formatRomanianDate = (date) => {
 export const calculateHeatIndex = (temperature, humidity) => {
   const T = celsiusToFahrenheit(temperature);
   const RH = humidity;
-  
+
   if (T < 80) return temperature;
-  
+
   const HI = -42.379 + 2.04901523 * T + 10.14333127 * RH
     - 0.22475541 * T * RH - 6.83783e-3 * T * T
     - 5.481717e-2 * RH * RH + 1.22874e-3 * T * T * RH
     + 8.5282e-4 * T * RH * RH - 1.99e-6 * T * T * RH * RH;
-  
+
   return (HI - 32) * 5/9; // Convert back to Celsius
 };
 
@@ -74,7 +74,7 @@ export const calculateHeatIndex = (temperature, humidity) => {
  */
 export const getClothingRecommendations = (temperature, windSpeed, isRaining) => {
   const recommendations = [];
-  
+
   // Base layer recommendations
   if (temperature < 0) {
     recommendations.push('Lenjerie termică', 'Geacă groasă de iarnă');
@@ -85,26 +85,26 @@ export const getClothingRecommendations = (temperature, windSpeed, isRaining) =>
   } else {
     recommendations.push('Tricou');
   }
-  
+
   // Wind protection
   if (windSpeed > 8) {
     recommendations.push('Jachetă rezistentă la vânt');
   }
-  
+
   // Rain protection
   if (isRaining) {
     recommendations.push('Impermeabil', 'Umbrelă');
   }
-  
+
   // Accessories
   if (temperature < 5) {
     recommendations.push('Căciulă', 'Mănuși', 'Fular');
   }
-  
+
   if (temperature > 25) {
     recommendations.push('Pălărie de soare', 'Ochelari de soare');
   }
-  
+
   return recommendations;
 };
 
@@ -116,13 +116,13 @@ export const getClothingRecommendations = (temperature, windSpeed, isRaining) =>
 export const getActivityRecommendations = (weather) => {
   const { temperature, description, windSpeed, humidity } = weather;
   const isRaining = description.toLowerCase().includes('ploaie') || description.toLowerCase().includes('rain');
-  
+
   const activities = {
     outdoor: [],
     indoor: [],
     cautions: []
   };
-  
+
   // Perfect weather activities
   if (temperature >= 18 && temperature <= 26 && !isRaining && windSpeed < 6) {
     activities.outdoor.push(
@@ -133,13 +133,13 @@ export const getActivityRecommendations = (weather) => {
       'Fotografie exterior'
     );
   }
-  
+
   // Hot weather activities
   if (temperature > 26) {
     activities.outdoor.push('Piscină', 'Terasă cu umbră', 'Plajă');
     activities.cautions.push('Evitați expunerea prelungită la soare');
   }
-  
+
   // Cold weather activities
   if (temperature < 10) {
     activities.indoor.push(
@@ -153,7 +153,7 @@ export const getActivityRecommendations = (weather) => {
       activities.cautions.push('Risc de îngheț pe străzi');
     }
   }
-  
+
   // Rainy weather
   if (isRaining) {
     activities.indoor.push(
@@ -164,17 +164,17 @@ export const getActivityRecommendations = (weather) => {
     );
     activities.cautions.push('Drumuri alunecoase');
   }
-  
+
   // Windy weather
   if (windSpeed > 10) {
     activities.cautions.push('Vânt puternic - atenție la obiecte volatile');
   }
-  
+
   // High humidity
   if (humidity > 80) {
     activities.cautions.push('Umiditate ridicată - disconfort termic');
   }
-  
+
   return activities;
 };
 

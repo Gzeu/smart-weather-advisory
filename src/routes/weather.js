@@ -10,7 +10,7 @@ router.get('/:city', validateCity, async (req, res, next) => {
   try {
     const { city } = req.params;
     const weather = await weatherService.getCurrentWeather(city);
-    
+
     res.json({
       success: true,
       data: weather,
@@ -26,9 +26,9 @@ router.get('/:city/forecast', validateCity, async (req, res, next) => {
   try {
     const { city } = req.params;
     const { days = 5 } = req.query;
-    
+
     const forecast = await weatherService.getForecast(city, parseInt(days));
-    
+
     res.json({
       success: true,
       data: forecast,

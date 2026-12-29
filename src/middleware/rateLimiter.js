@@ -2,8 +2,8 @@ import { RateLimiterMemory } from 'rate-limiter-flexible';
 
 const rateLimiter = new RateLimiterMemory({
   keyGenerator: (req) => {
-    return req.headers['x-forwarded-for'] || 
-           req.connection.remoteAddress || 
+    return req.headers['x-forwarded-for'] ||
+           req.connection.remoteAddress ||
            req.socket.remoteAddress ||
            (req.connection.socket ? req.connection.socket.remoteAddress : null) ||
            req.ip;
@@ -20,7 +20,7 @@ const rateLimiterMiddleware = async (req, res, next) => {
     const error = new Error('Too Many Requests');
     error.statusCode = 429;
     error.retryAfter = Math.round(rejRes.msBeforeNext / 1000) || 1;
-    
+
     res.set('Retry-After', error.retryAfter);
     next(error);
   }

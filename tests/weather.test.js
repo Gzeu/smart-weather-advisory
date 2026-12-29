@@ -32,7 +32,7 @@ describe('Weather API Endpoints', () => {
 
   describe('GET /api/weather/:city', () => {
     it('should validate city parameter', async () => {
-      const response = await request(app)
+      const _response = await request(app)
         .get('/api/weather/')
         .expect(404);
     });
@@ -49,7 +49,7 @@ describe('Weather API Endpoints', () => {
     it('should accept valid Romanian city names', async () => {
       // Note: This will fail without real API keys, but validates the route structure
       const response = await request(app)
-        .get('/api/weather/București')
+        .get('/api/weather/' + encodeURIComponent('București'))
         .expect(401); // Expected due to missing real API key
 
       expect(response.body).toHaveProperty('success', false);

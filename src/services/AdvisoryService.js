@@ -7,7 +7,7 @@ class AdvisoryService {
       apiKey: process.env.GROQ_API_KEY
     });
     this.weatherService = new WeatherService();
-    
+
     if (!process.env.GROQ_API_KEY) {
       throw new Error('Groq API key is required');
     }
@@ -64,9 +64,9 @@ Analizează următoarele date meteorologice pentru ${weather.city}, România și
 - Apus: ${weather.sunset.toLocaleTimeString('ro-RO')}
 
 **Prognoză pe 48h:**
-${forecast.forecasts.slice(0, 8).map(f => 
-  `- ${f.datetime.toLocaleDateString('ro-RO')} ${f.datetime.toLocaleTimeString('ro-RO')}: ${f.temperature}°C, ${f.description}`
-).join('\n')}
+${forecast.forecasts.slice(0, 8).map(f =>
+    `- ${f.datetime.toLocaleDateString('ro-RO')} ${f.datetime.toLocaleTimeString('ro-RO')}: ${f.temperature}°C, ${f.description}`
+    ).join('\n')}
 
 **Context:**
 ${options.activity ? `Activitate planificată: ${options.activity}` : ''}
@@ -105,7 +105,7 @@ Răspunde în română, concis și practic.
     return alerts;
   }
 
-  suggestActivities(weather, plannedActivity) {
+  suggestActivities(weather, _plannedActivity) {
     const suggestions = {
       indoor: [],
       outdoor: []
@@ -161,7 +161,7 @@ Răspunde în română, concis și practic.
 
   async getPersonalizedRecommendations(city, userProfile, plannedActivities) {
     const weatherData = await this.weatherService.getCurrentWeather(city);
-    
+
     // Create personalized analysis based on user profile
     const personalizedPrompt = `
 Creează recomandări personalizate pentru utilizatorul cu următorul profil:
