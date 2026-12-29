@@ -1,6 +1,7 @@
 export default {
   testEnvironment: 'node',
   transform: {},
+  extensionsToTreatAsEsm: ['.js'],
   testMatch: [
     '<rootDir>/tests/**/*.test.js'
   ],
