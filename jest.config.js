@@ -19,5 +19,5 @@ export default {
   testTimeout: 10000,
   verbose: true,
   detectOpenHandles: true,
-  forceExit: true
+  forceExit: false
 };
