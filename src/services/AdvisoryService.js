@@ -66,7 +66,7 @@ Analizează următoarele date meteorologice pentru ${weather.city}, România și
 **Prognoză pe 48h:**
 ${forecast.forecasts.slice(0, 8).map(f =>
     `- ${f.datetime.toLocaleDateString('ro-RO')} ${f.datetime.toLocaleTimeString('ro-RO')}: ${f.temperature}°C, ${f.description}`
-  ).join('\n')}
+    ).join('\n')}
 
 **Context:**
 ${options.activity ? `Activitate planificată: ${options.activity}` : ''}
